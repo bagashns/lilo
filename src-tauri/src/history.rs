@@ -58,8 +58,11 @@ pub fn add(text: &str, kind: &str, seconds: f64, wav: &[u8]) -> i64 {
         let now = chrono::Local::now().timestamp_millis();
         let id = entries.last().map_or(now, |last| now.max(last.id + 1));
         entries.push(Entry { id, text: text.into(), kind: kind.into(), seconds, ..Entry::default() });
-        if let Err(e) = std::fs::write(recording(id), wav) {
-            log::error!("recording not saved: {e}");
+        // What was typed has no recording.
+        if !wav.is_empty() {
+            if let Err(e) = std::fs::write(recording(id), wav) {
+                log::error!("recording not saved: {e}");
+            }
         }
         let extra = entries.len().saturating_sub(KEEP);
         let mut at = 0;

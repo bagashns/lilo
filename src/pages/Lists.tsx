@@ -132,9 +132,9 @@ export const CommandsPage: React.FC<PageProps> = ({ data, write }) => {
   };
 
   return (
-    <main className="lpage">
+    <div className="lpage">
       <div className="ltitle">
-        <h1>{t("lilo.tabs.commands")}</h1>
+        <p className="lhint">{t("lilo.commands.hint")}</p>
         {!adding && (
           <button
             type="button"
@@ -147,7 +147,6 @@ export const CommandsPage: React.FC<PageProps> = ({ data, write }) => {
           </button>
         )}
       </div>
-      <p className="lhint">{t("lilo.commands.hint")}</p>
       {failed && (
         <div className="lwarn" role="alert">
           {t(`lilo.commands.error.${failed}`)}
@@ -270,7 +269,7 @@ export const CommandsPage: React.FC<PageProps> = ({ data, write }) => {
           </section>
         );
       })}
-    </main>
+    </div>
   );
 };
 
@@ -294,8 +293,7 @@ export const PairsPage: React.FC<
   };
 
   return (
-    <main className="lpage">
-      <h1>{t(`lilo.tabs.${kind}`)}</h1>
+    <div className="lpage">
       <p className="lhint">{t(`lilo.${kind}.hint`)}</p>
       <form className="lform" onSubmit={add}>
         <input
@@ -338,6 +336,6 @@ export const PairsPage: React.FC<
           ))}
         </div>
       )}
-    </main>
+    </div>
   );
 };

@@ -1,8 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "../shared/i18n";
 import { Bookmark, Check, Pencil, Play, Square, X } from "lucide-react";
-import { commands, type Entry } from "../shared/bindings";
-import { Pill } from "../shared/Pill";
+import { listen } from "@tauri-apps/api/event";
+import {
+  commands,
+  type Entry,
+  type LiloTimer,
+  type MemoryEvent,
+} from "../shared/bindings";
+import { dateKey, EventRow } from "./Memory";
 import {
   learnedPair,
   useChanges,
@@ -108,7 +114,10 @@ const Row: React.FC<{
       {draft === null ? (
         <div className="lsaid">
           {original}
-          {entry.reply && <div className="lreply">{entry.reply}</div>}
+          {entry.reply && (
+            // Without the signs of markdown; the island shows it in full.
+            <div className="lreply">{entry.reply.replace(/[*_`#]+/g, "")}</div>
+          )}
         </div>
       ) : (
         <form className="ledit" onSubmit={submit}>
@@ -140,20 +149,22 @@ const Row: React.FC<{
         </form>
       )}
       <div className="lactions">
-        <button
-          type="button"
-          className="lghost"
-          aria-label={playLabel}
-          title={playLabel}
-          disabled={missing}
-          onClick={onPlay}
-        >
-          {playing ? (
-            <Square size={16} aria-hidden="true" />
-          ) : (
-            <Play size={18} aria-hidden="true" />
-          )}
-        </button>
+        {entry.seconds > 0 && (
+          <button
+            type="button"
+            className="lghost"
+            aria-label={playLabel}
+            title={playLabel}
+            disabled={missing}
+            onClick={onPlay}
+          >
+            {playing ? (
+              <Square size={16} aria-hidden="true" />
+            ) : (
+              <Play size={18} aria-hidden="true" />
+            )}
+          </button>
+        )}
         <button
           type="button"
           className="lghost"
@@ -179,6 +190,83 @@ const Row: React.FC<{
         </button>
       </div>
     </div>
+  );
+};
+
+/** A request for when talking isn't possible. */
+const Ask: React.FC = () => {
+  const { t } = useTranslation();
+  const [text, setText] = useState("");
+  return (
+    <form
+      className="lask"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (text.trim()) commands.ask(text.trim());
+        setText("");
+      }}
+    >
+      <input
+        className="linput"
+        value={text}
+        maxLength={1000}
+        aria-label={t("lilo.home.ask")}
+        placeholder={t("lilo.home.ask")}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <button type="submit" className="lprimary" disabled={!text.trim()}>
+        {t("lilo.home.send")}
+      </button>
+    </form>
+  );
+};
+
+/** What is planned for today and the timers that run, if there are any. */
+const Today: React.FC = () => {
+  const { t, i18n } = useTranslation();
+  const [events, setEvents] = useState<MemoryEvent[]>([]);
+  const [timers, setTimers] = useState<LiloTimer[]>([]);
+  const reload = useCallback(() => {
+    const today = dateKey(new Date());
+    commands
+      .memoryShow()
+      .then((memory) =>
+        setEvents(memory.events.filter(({ date }) => date === today)),
+      );
+  }, []);
+  useChanges(["memory", "history"], reload);
+  useEffect(() => {
+    commands.timers().then(setTimers);
+    const unlisten = listen<LiloTimer[]>("timers", ({ payload }) =>
+      setTimers(payload),
+    );
+    return () => {
+      unlisten.then((stop) => stop());
+    };
+  }, []);
+  if (!events.length && !timers.length) return null;
+  return (
+    <section className="lsection">
+      <h2>{t("lilo.home.today")}</h2>
+      <div className="lcard llist">
+        {timers.map((timer) => (
+          <div key={timer.id} className="lline lremember">
+            <div className="lsaid">
+              {timer.label}
+              <div className="lsub">
+                {new Date(timer.due * 1000).toLocaleTimeString(i18n.language, {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })}
+              </div>
+            </div>
+          </div>
+        ))}
+        {events.map((event) => (
+          <EventRow key={event.key} event={event} day="" />
+        ))}
+      </div>
+    </section>
   );
 };
 
@@ -247,15 +335,8 @@ export const HomePage: React.FC<PageProps> = ({ data, write }) => {
             {t("lilo.home.andTalk")}
           </div>
         </div>
-        <div className="lbuttons">
-          <Pill on={!savedOnly} onClick={() => setSavedOnly(false)}>
-            {t("lilo.history.all")}
-          </Pill>
-          <Pill on={savedOnly} onClick={() => setSavedOnly(true)}>
-            {t("lilo.history.savedCount", { count: savedCount })}
-          </Pill>
-        </div>
       </div>
+      <Ask />
       {!ready && (
         <div className="lwarn" role="status">
           {t("lilo.home.noModel")}
@@ -269,6 +350,7 @@ export const HomePage: React.FC<PageProps> = ({ data, write }) => {
           })}
         </div>
       )}
+      <Today />
       {entries?.length === 0 && (
         <section className="lgrid">
           {(["apps", "ask", "study"] as const).map((idea) => (
@@ -278,6 +360,22 @@ export const HomePage: React.FC<PageProps> = ({ data, write }) => {
             </div>
           ))}
         </section>
+      )}
+      {!!entries?.length && (
+        <div className="ltabs">
+          {[false, true].map((only) => (
+            <button
+              key={String(only)}
+              type="button"
+              aria-pressed={savedOnly === only}
+              onClick={() => setSavedOnly(only)}
+            >
+              {only
+                ? t("lilo.history.savedCount", { count: savedCount })
+                : t("lilo.history.all")}
+            </button>
+          ))}
+        </div>
       )}
       {!!entries?.length && shown.length === 0 && (
         <div className="lempty">{t("lilo.history.empty")}</div>

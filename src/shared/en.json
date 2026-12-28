@@ -7,10 +7,11 @@
     "tabs": {
       "home": "Home",
       "memory": "Memory",
+      "teach": "Teach",
+      "activity": "Activity",
       "snippets": "Routines",
       "commands": "Commands",
       "dictionary": "Dictionary",
-      "activity": "Activity",
       "theme": "Theme",
       "settings": "Settings"
     },
@@ -32,7 +33,10 @@
           "say": "\"Lilo, remind me in 20 minutes to check the oven\""
         }
       },
-      "noModel": "Lilo can't hear yet. Get the voice model or choose a speech service in Settings, Model."
+      "noModel": "Lilo can't hear yet. Get the voice model or choose a speech service in Settings, Model.",
+      "ask": "Or type what Lilo should do",
+      "send": "Ask",
+      "today": "Planned today"
     },
     "commands": {
       "hint": "Switched-off entries are hidden from Lilo. Installed apps can always be opened by name.",
@@ -63,7 +67,7 @@
       "save": "Save"
     },
     "history": {
-      "all": "All",
+      "all": "Everything",
       "savedCount": "Saved ({{count}})",
       "save": "Save",
       "saved": "Saved",

@@ -11,6 +11,12 @@ import {
 import { useTranslation } from "../shared/i18n";
 import { useChanges } from "../shared/store";
 
+/** "2026-12-31", in the time of this laptop. */
+export const dateKey = (date: Date) =>
+  [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+    .map((part) => String(part).padStart(2, "0"))
+    .join("-");
+
 const RemoveButton: React.FC<{ name: string; onClick: () => void }> = ({
   name,
   onClick,
@@ -54,7 +60,7 @@ const Section: React.FC<
   </section>
 );
 
-const EventRow: React.FC<{ event: MemoryEvent; day: string }> = ({
+export const EventRow: React.FC<{ event: MemoryEvent; day: string }> = ({
   event,
   day,
 }) => {
@@ -110,10 +116,7 @@ export const MemoryPage: React.FC = () => {
   }, []);
 
   if (!memory) return null;
-  const now = new Date();
-  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
-    .map((part) => String(part).padStart(2, "0"))
-    .join("-");
+  const today = dateKey(new Date());
   const dayName = (date: string) =>
     date === today
       ? t("lilo.history.today")

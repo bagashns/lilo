@@ -88,7 +88,7 @@ Settings shows two things about each model: a grade for the language you speak, 
 - **General, Your own instructions:** how Lilo should behave, for example *"call me Sam, answer in English, keep it formal"*.
 - **General, Keys:** other keys for dictation and for Lilo.
 - **Island:** the colours of the small island at the top of the screen, from a preset or your own.
-- **Routines, Commands, Dictionary:** phrases that do several things, your own websites and folders, and words it keeps mishearing.
+- **Teach** (Routines, Commands, Dictionary): phrases that do several things, your own websites and folders, and words it keeps mishearing.
 
 ## Use it
 
@@ -96,6 +96,7 @@ Settings shows two things about each model: a grade for the language you speak, 
 |---|---|
 | Dictate | Hold **Right Shift**, talk, let go. Or tap to start and tap again to stop. |
 | Ask Lilo | Hold **Right Ctrl**, or start a dictation with "Lilo" |
+| Ask without talking | Type it on the **Home** page |
 | Start or end conversation mode | Tap **Right Ctrl** |
 | Stop a task | Move the mouse, press the X on the island, or say "Lilo, stop" |
 | Ask from a terminal | `Lilo.exe --ask "play some music"` while Lilo is running |
@@ -142,7 +143,7 @@ These limits are enforced by code, whichever model you choose:
 | "Lilo can't hear yet" | Download the voice model or choose a speech service in **Settings, Model** |
 | The first sentence is slow | The voice model is being loaded. **Free the voice model after** sets how long it stays in memory. |
 | It answers but never clicks | The model can't see pictures. Press **Test it**, or choose another model. |
-| It keeps mishearing a name | Add it to the **Dictionary** |
+| It keeps mishearing a name | Add it in **Teach, Dictionary** |
 | It hears the wrong language | Choose yours in **Settings, General** instead of detecting it |
 | Something else | Look in `%USERPROFILE%\.lilo\lilo.log`. It contains what you said, so read it before sharing. |
 

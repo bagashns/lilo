@@ -23,7 +23,10 @@ const Main = () => {
 
   return (
     <>
-      <TitleBar onToggleSidebar={() => setCollapsed((on) => !on)} />
+      <TitleBar
+        collapsed={collapsed}
+        onFold={() => setCollapsed(!collapsed)}
+      />
       <App collapsed={collapsed} />
     </>
   );

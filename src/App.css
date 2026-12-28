@@ -3,7 +3,7 @@
   display: flex;
   height: calc(100vh - var(--titlebar, 0px));
   box-sizing: border-box;
-  background: var(--l-side);
+  background: var(--l-panel);
   color: var(--l-text);
   font-family: "Geist Variable", system-ui, sans-serif;
   font-size: 15px;
@@ -25,8 +25,9 @@
   width: 184px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 6px 10px 12px;
+  gap: 6px;
+  padding: 22px 12px 10px;
+  border-inline-end: 1px solid var(--l-line);
 }
 .collapsed .lside {
   width: 60px;
@@ -34,21 +35,11 @@
 .collapsed .llabel {
   display: none;
 }
-.lilo.collapsed nav button,
-.collapsed .lbrand {
+.lilo.collapsed nav button {
   justify-content: center;
 }
 .llogo {
   flex: none;
-}
-.lbrand {
-  min-height: 28px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 6px;
-  font-size: 22px;
-  font-weight: 600;
 }
 .lilo nav {
   flex: 1;
@@ -77,24 +68,40 @@
   background: var(--l-hover);
 }
 .lilo nav button[aria-pressed="true"] {
-  background: var(--l-active);
+  position: relative;
+  background: transparent;
   color: var(--l-text);
+  font-weight: 600;
+}
+/* Where you are: a mark on the line beside the page. */
+.lilo nav button[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset-inline-end: -13px;
+  width: 2px;
+  height: 40px;
+  background: var(--l-accent);
 }
 .lmain {
   flex: 1;
   min-width: 0;
   overflow-y: auto;
-  margin: 0 8px 8px 0;
-  padding: 28px 32px;
-  border: 1px solid var(--l-line);
-  border-radius: 16px;
-  background: var(--l-panel);
+  /* Pages stay in place, with or without a scrollbar. */
+  scrollbar-gutter: stable;
+  padding: 26px 44px;
 }
+/* In the middle of a wide window, and as wide as is still easy to read. */
 .lpage {
+  max-width: 960px;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding-bottom: 24px;
+}
+/* A part of a page is as wide as the page. */
+.lpage .lpage {
+  width: 100%;
 }
 .lpage h1 {
   margin: 0;
@@ -452,8 +459,7 @@
   .llabel {
     display: none;
   }
-  .lilo nav button,
-  .lbrand {
+  .lilo nav button {
     justify-content: center;
   }
   .lmain {
@@ -462,7 +468,7 @@
 }
 .lstats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 12px;
 }
 .lstat {
@@ -609,4 +615,43 @@
 .lend[data-end="stopped"] {
   background: var(--l-hover);
   color: var(--l-muted);
+}
+/* The parts of one page. */
+.ltabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--l-line);
+}
+.lilo .ltabs button {
+  padding: 0 0 10px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--l-muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+.lilo .ltabs button:hover,
+.lilo .ltabs button[aria-pressed="true"] {
+  color: var(--l-text);
+}
+.lilo .ltabs button[aria-pressed="true"] {
+  border-bottom-color: var(--l-text);
+}
+/* A request that is typed instead of said. */
+.lask {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lask .linput {
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 14px;
+  font-size: 16px;
+}
+.lilo .lask .lprimary {
+  height: 52px;
+  border-radius: 14px;
 }

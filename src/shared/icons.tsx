@@ -20,15 +20,12 @@ const draw = (lines: string) => {
   return Icon;
 };
 
+export const FoldIcon = draw("M4.5 9h15M4.5 15h9");
 export const HomeIcon = draw("M4.5 10.5 12 4.5l7.5 6V19.5h-15Z");
 export const MemoryIcon = draw(
   "M5 4.5h14v15H5ZM8.5 9.5h7M8.5 14.5h4",
 );
-export const RoutinesIcon = draw(
-  "M19.5 12a7.5 7.5 0 1 1-2.3-5.4M19.5 4v4h-4",
-);
-export const CommandsIcon = draw("M5 7l5 5-5 5M13 17h6");
-export const DictionaryIcon = draw(
+export const TeachIcon = draw(
   "M12 7v12.5C10.5 18.2 8 17.5 4 17.5V5c4 0 6.5.7 8 2 1.5-1.3 4-2 8-2v12.5c-4 0-6.5.7-8 2",
 );
 export const ActivityIcon = draw(

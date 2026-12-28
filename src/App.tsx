@@ -10,27 +10,21 @@ import { HomePage } from "./pages/Home";
 import SettingsDialog from "./settings/Settings";
 import "./settings/Settings.css";
 import "./shared/motion.css";
-import { CommandsPage, PairsPage } from "./pages/Lists";
+import { TeachPage } from "./pages/Teach";
 import { MemoryPage } from "./pages/Memory";
 import {
   ActivityIcon,
-  CommandsIcon,
-  DictionaryIcon,
   HomeIcon,
   MemoryIcon,
-  RoutinesIcon,
   SettingsIcon,
+  TeachIcon,
 } from "./shared/icons";
-import { Logo } from "./shared/Logo";
 import { useLiloData } from "./shared/store";
 
 const TABS = [
   { id: "home", Icon: HomeIcon },
   { id: "memory", Icon: MemoryIcon },
-  // Routines on the screen; the file kept its old name.
-  { id: "snippets", Icon: RoutinesIcon },
-  { id: "commands", Icon: CommandsIcon },
-  { id: "dictionary", Icon: DictionaryIcon },
+  { id: "teach", Icon: TeachIcon },
   { id: "activity", Icon: ActivityIcon },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
@@ -47,10 +41,6 @@ const App: React.FC<{ collapsed: boolean }> = ({ collapsed }) => {
   return (
     <div className={`lilo ${collapsed ? "collapsed" : ""}`}>
       <aside className="lside">
-        <div className="lbrand">
-          <Logo height={20} />
-          <span className="llabel">lilo</span>
-        </div>
         <nav>
           {TABS.map(({ id, Icon }) => (
             <button
@@ -78,10 +68,7 @@ const App: React.FC<{ collapsed: boolean }> = ({ collapsed }) => {
         {tab === "home" && <HomePage {...props} />}
         {tab === "memory" && <MemoryPage />}
         {tab === "activity" && <ActivityPage />}
-        {tab === "commands" && <CommandsPage {...props} />}
-        {(tab === "dictionary" || tab === "snippets") && (
-          <PairsPage key={tab} kind={tab} {...props} />
-        )}
+        {tab === "teach" && <TeachPage {...props} />}
       </div>
       {settingsOpen && (
         <SettingsDialog {...props} onClose={closeSettings} />

@@ -2,7 +2,6 @@
  * puts data-theme on the root (store.ts); "system" leaves it off and follows
  * Windows. */
 :root {
-  --l-side: #f0f2f4;
   --l-panel: #fafbfc;
   --l-card: #ffffff;
   --l-group: #f5f7f8;
@@ -25,7 +24,6 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --l-side: #14171a;
     --l-panel: #1b1f23;
     --l-card: #23282d;
     --l-group: #292f35;
@@ -49,7 +47,6 @@
 
 /* The same values, forced by the setting. */
 :root[data-theme="dark"] {
-  --l-side: #14171a;
   --l-panel: #1b1f23;
   --l-card: #23282d;
   --l-group: #292f35;

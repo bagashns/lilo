@@ -100,6 +100,24 @@ fn finish(app: &Arc<App>, samples: Vec<f32>, mode: Mode) -> Result<(), String> {
     Ok(())
 }
 
+/// Does something that was typed instead of said.
+pub fn typed(app: &Arc<App>, text: &str) {
+    let text = words::apply(text, true).text;
+    ask(app, &text, history::add(&text, "lilo", 0.0, &[]));
+}
+
+/// Lets Lilo do it, and notes the answer in the history.
+fn ask(app: &Arc<App>, text: &str, id: i64) {
+    app.changed("history");
+    let (app, text) = (app.clone(), text.to_string());
+    std::thread::spawn(move || {
+        if let Reply::Answer(reply) = app.brain.hear(&text, true) {
+            history::edit(id, |entry| entry.reply = reply);
+            app.changed("history");
+        }
+    });
+}
+
 pub fn deliver(app: &Arc<App>, raw: &str, seconds: f64, wav: &[u8], mode: Mode, tidy_up: bool) {
     let heard = words::apply(raw, mode == Mode::Ask);
     let for_lilo = mode == Mode::Ask || words::calls_lilo(&heard.text);
@@ -108,14 +126,7 @@ pub fn deliver(app: &Arc<App>, raw: &str, seconds: f64, wav: &[u8], mode: Mode, 
     if for_lilo {
         let id = history::add(&heard.text, "lilo", seconds, wav);
         app.phase("");
-        app.changed("history");
-        let app = app.clone();
-        std::thread::spawn(move || {
-            if let Reply::Answer(reply) = app.brain.hear(&heard.text, true) {
-                history::edit(id, |entry| entry.reply = reply);
-                app.changed("history");
-            }
-        });
+        ask(app, &heard.text, id);
         return;
     }
     let text = if tidy_up && !heard.expanded { tidy::tidy(&heard.text) } else { heard.text };

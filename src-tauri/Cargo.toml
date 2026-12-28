@@ -1,6 +1,6 @@
 [package]
 name = "lilo"
-version = "0.1.0"
+version = "0.2.0"
 description = "A voice assistant for Windows that uses your laptop for you"
 repository = "https://github.com/bagashns/lilo"
 authors = ["bagashns"]

@@ -18,7 +18,7 @@
       transform 0.12s ease;
   }
   .lilo button:not(:disabled):active,
-  .titlebar button.ttheme:active {
+  .titlebar .tround:active {
     transform: scale(0.95);
   }
 

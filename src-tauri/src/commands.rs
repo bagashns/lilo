@@ -15,7 +15,7 @@ use crate::{
     brain::{self, api, memory},
     history, stats, store,
     tools::timer,
-    voice::{audio, ears, engine, words},
+    voice::{self, audio, ears, engine, words},
     win, App,
 };
 
@@ -23,6 +23,7 @@ type Shared<'a> = State<'a, Arc<App>>;
 
 pub fn all() -> impl Fn(Invoke) -> bool + Send + Sync + 'static {
     tauri::generate_handler![
+        ask,
         history_list,
         history_edit,
         history_save,
@@ -65,7 +66,14 @@ pub fn all() -> impl Fn(Invoke) -> bool + Send + Sync + 'static {
     ]
 }
 
-// --- history ---
+// --- requests and history ---
+
+/// Something typed in Lilo's own window. Lilo can't control that window itself,
+/// so this counts as the user's own words.
+#[tauri::command]
+fn ask(app: Shared, text: String) {
+    voice::typed(&app, &text);
+}
 
 #[tauri::command]
 fn history_list(limit: usize) -> Vec<history::Entry> {

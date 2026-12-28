@@ -157,6 +157,8 @@ export interface LiloTimer {
 }
 
 export const commands = {
+  /** Like holding the Lilo key and saying it. */
+  ask: (text: string) => invoke<void>("ask", { text }),
   historyList: (limit: number) => invoke<Entry[]>("history_list", { limit }),
   historyEdit: (id: number, text: string) =>
     invoke<boolean>("history_edit", { id, text }),
