@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024">
+  <!-- The same for 32 pixels and less: bolder, and with more room. -->
+  <rect width="100" height="100" rx="24" fill="#20262c"/>
+  <g transform="translate(1.500 5.500) scale(.95)">
+    <path d="M10 72C27 67 42 42 40 25C38 11 25 13 24 31C22 56 30 80 42 76C59 71 68 42 66 25C64 11 51 13 50 31C48 56 56 80 68 76C74 74 78 70 81 64" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="90" cy="45" r="7" fill="#fff"/>
+  </g>
+</svg>

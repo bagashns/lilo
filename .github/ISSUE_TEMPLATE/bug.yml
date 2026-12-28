@@ -1,0 +1,28 @@
+name: Something is wrong
+description: Lilo did the wrong thing, or nothing at all
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you say, what did Lilo do, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Lilo version
+      description: In Settings, About
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Assistant and voice model
+      description: In Settings, Model. Never share your API key.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The last lines of %USERPROFILE%\.lilo\lilo.log. They contain what you said, so remove anything private.
+      render: text
